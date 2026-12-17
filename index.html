@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Research Survey | Admas University</title>
+  <meta name="description" content="Anonymous academic survey for informatics- students at Admas University about practical technology skills.">
+  <meta name="robots" content="noindex, nofollow">
+  <!-- Empty favicon: stops the browser from requesting /favicon.ico (which would log a 404 in the console). -->
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ============================ SITE HEADER ============================ -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <span class="site-name">Admas University</span>
+      <span class="site-tag">Research survey <span class="so" lang="so">/ Sahan cilmi-baadhis</span></span>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+
+    <!-- Shown only while the Supabase database is not configured (see supabase-config.js). -->
+    <div id="config-notice" class="notice notice-warning" role="status" hidden>
+      <p class="notice-title">Test mode: the database is not connected</p>
+      <p><span class="en">You can try the survey, but your answers will not be saved anywhere.</span>
+         <span class="so" lang="so">Waad tijaabin kartaa sahanka, laakiin jawaabahaaga meel lagama keydin doono.</span></p>
+      <p id="config-notice-detail" class="notice-detail"></p>
+    </div>
+
+    <!-- ============================ A. WELCOME ============================ -->
+    <section id="view-welcome" class="view" aria-labelledby="welcome-title">
+      <article class="card welcome-card">
+        <h1 id="welcome-title" class="research-title" tabindex="-1">
+          <span class="en">Computing Students’ Perceptions of the Gap Between University Education and Practical Technology Skills</span>
+          <span class="so" lang="so">Aragtida Ardayda informatics-ka ee ku saabsan Farqiga u dhexeeya Waxbarashada Jaamacadda iyo Xirfadaha Practical-ka ah ee Technology-ga</span>
+        </h1>
+        <p class="institution-line">Admas University</p>
+
+        <ul class="facts" aria-label="Survey facts">
+          <li>
+            <span class="fact-value">About 5 minutes</span>
+            <span class="fact-value so" lang="so">Qiyaastii 5 daqiiqo</span>
+          </li>
+          <li>
+            <span class="fact-value">15 questions</span>
+            <span class="fact-value so" lang="so">15 su'aalood</span>
+          </li>
+          <li>
+            <span class="fact-value">Anonymous</span>
+            <span class="fact-value so" lang="so"></span>
+          </li>
+        </ul>
+
+        <h2 class="heading-pair">
+          <span class="en">About this research</span>
+          <span class="so" lang="so">Ku saabsan cilmi-baadhistan</span>
+        </h2>
+        <p class="en">This study asks Computer Science students at Admas University about the practical training they receive, the technology skills they use, how they learn outside class, the challenges they face, and how ready they feel for professional work. The results will help show where university education and practical skills can be brought closer together.</p>
+        <p class="so" lang="so">Daraasadan waxay weydiineysaa ardayda informatics ka ee Admas University tababarka practical-ka ah ee ay helaan, xirfadaha technology-ga ee ay isticmaalaan, sida ay wax uga bartaan banaanka fasalka, caqabadaha ay la kulmaan, iyo intee ay isu arkaan inay diyaar u yihiin shaqada xirfadeed. Natiijooyinku waxay caawin doonaan in la ogaado meelaha waxbarashada jaamacadda iyo xirfadaha practical-ka ah la isu soo dhowayn karo.</p>
+
+        <h2 class="heading-pair">
+          <span class="en">Your privacy</span>
+          <span class="so" lang="so"></span>
+        </h2>
+        <p class="en">This survey does not ask for your name, email address, or student ID. Your answers are stored only for this research and are never shown to other participants.</p>
+        <p class="so" lang="so">Sahankani kuma weydiinayo magacaaga, email-kaaga, ama ID ga ardayga. Jawaabahaaga waxaa loo keydinayaa oo keliya cilmi-baadhistan, mana arki karaan  ka qaybgalayaasha kale.</p>
+
+        <!-- Required consent statement (text provided in the project brief). -->
+        <div class="consent-box">
+          <p class="en consent-text">Participation is voluntary. Your responses will be anonymous and used only for academic research. By continuing, you agree to participate in this study.</p>
+          <p class="so consent-text" lang="so">Ka qaybgalkaagu waa ikhtiyaari. Jawaabahaagu waxay ahaanayaan kuwo aan magacaaga lagu aqoonsan karin, waxaana loo isticmaali doonaa oo keliya cilmi-baadhis waxbarasho. Markaad sii waddo, waxaad oggolaanaysaa ka qaybgalka cilmi-baadhistan.</p>
+
+          <label class="option consent-option" for="consent-checkbox">
+            <input type="checkbox" id="consent-checkbox" aria-describedby="consent-error">
+            <span class="option-text">
+              <span class="option-en">I have read the statement above and agree to take part.</span>
+              <span class="option-so" lang="so">Waan akhriyay qoraalka kore, waanan oggolahay inaan ka qaybgalo.</span>
+            </span>
+          </label>
+          <p id="consent-error" class="error-message" role="alert" hidden></p>
+        </div>
+
+        <div class="welcome-actions">
+          <button type="button" id="start-button" class="btn btn-primary">Start Survey / Bilow Sahanka</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- ============================ B. SURVEY FORM ============================ -->
+    <section id="view-survey" class="view" aria-label="Survey" hidden>
+
+      <div class="progress-panel">
+        <div class="progress-meta">
+          <span id="progress-label">
+            <span id="progress-label-en"></span>
+            <span id="progress-label-so" class="so" lang="so"></span>
+          </span>
+          <span id="progress-percent" class="progress-percent"></span>
+        </div>
+        <div id="progress-track" class="progress-track" role="progressbar" aria-labelledby="progress-label" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <form id="survey-form" class="card survey-card" novalidate>
+        <header class="section-header">
+          <h2 id="section-title" class="heading-pair section-title" tabindex="-1"></h2>
+          <p id="section-range" class="section-range"></p>
+        </header>
+
+        <!-- Questions of the current section are built here by script.js -->
+        <div id="question-list"></div>
+
+        <div id="submit-error" class="notice notice-error" role="alert" hidden></div>
+
+        <div class="form-nav">
+          <button type="button" id="previous-button" class="btn btn-secondary">
+            <span class="btn-text">Previous / Hore</span>
+          </button>
+          <button type="submit" id="next-button" class="btn btn-primary">
+            <span id="next-spinner" class="spinner" aria-hidden="true" hidden></span>
+            <span id="next-button-text" class="btn-text">Next / Xigta</span>
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ============================ C. COMPLETION ============================ -->
+    <section id="view-complete" class="view" aria-labelledby="complete-title" hidden>
+      <article class="card complete-card">
+        <div id="complete-icon" class="complete-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12.5l4.5 4.5L19 7.5"></path>
+          </svg>
+        </div>
+        <h2 id="complete-title" class="heading-pair complete-title" tabindex="-1"></h2>
+        <p id="complete-message" class="complete-message"></p>
+        <div id="complete-notice" class="notice notice-warning" hidden>
+          <p>Developer note: add your Supabase project URL and publishable key to <code>supabase-config.js</code> to start collecting real responses.</p>
+        </div>
+        <button type="button" id="restart-button" class="btn btn-secondary" hidden>Restart test / Dib u bilow tijaabada</button>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Admas University research project. <span class="so" lang="so">Mashruuc cilmi-baadhis oo ka socda Admas University.</span></p>
+    </div>
+  </footer>
+
+  <!-- Supabase JavaScript client (pinned version). If it cannot load, the survey still works in test mode. -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+  <script src="supabase-config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
