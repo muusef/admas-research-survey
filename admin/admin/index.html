@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin Dashboard | Admas University Research Survey</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Shown while the session is being checked -->
+  <div id="splash" class="splash" role="status">
+    <span class="spinner spinner-dark" aria-hidden="true"></span>
+    <span>Loading...</span>
+  </div>
+
+  <!-- Shown when admin-config.js has not been filled in correctly -->
+  <section id="view-config" class="auth-screen" hidden>
+    <div class="auth-card">
+      <h1 class="auth-title">Dashboard not configured</h1>
+      <p id="config-problem" class="auth-text"></p>
+      <p class="auth-text">Open <code>admin/admin-config.js</code> and copy the Supabase URL and publishable key from the survey's <code>supabase-config.js</code>.</p>
+    </div>
+  </section>
+
+  <!-- ============================ LOGIN ============================ -->
+  <section id="view-login" class="auth-screen" hidden>
+    <div class="auth-card">
+      <p class="auth-brand">Admas University</p>
+      <h1 class="auth-title">Research survey admin</h1>
+      <p class="auth-text">Sign in with your administrator account to view survey results.</p>
+
+      <form id="login-form" novalidate>
+        <div class="field">
+          <label for="login-email">Email</label>
+          <input id="login-email" type="email" autocomplete="username" required>
+        </div>
+        <div class="field">
+          <label for="login-password">Password</label>
+          <input id="login-password" type="password" autocomplete="current-password" required>
+        </div>
+        <p id="login-error" class="form-error" role="alert" hidden></p>
+        <button id="login-button" type="submit" class="btn btn-primary btn-block">
+          <span id="login-spinner" class="spinner" aria-hidden="true" hidden></span>
+          <span id="login-button-text">Sign in</span>
+        </button>
+      </form>
+      <p class="auth-footnote">Accounts are created by the project owner. There is no public registration.</p>
+    </div>
+  </section>
+
+  <!-- Shown when the admin check could not be completed (e.g. network problem) -->
+  <section id="view-gate" class="auth-screen" hidden>
+    <div class="auth-card">
+      <h1 class="auth-title">Could not verify access</h1>
+      <p id="gate-message" class="auth-text"></p>
+      <div class="auth-actions">
+        <button id="gate-retry" type="button" class="btn btn-primary">Try again</button>
+        <button id="gate-logout" type="button" class="btn btn-secondary">Sign out</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ DASHBOARD ============================ -->
+  <div id="app" class="app" hidden>
+
+    <aside id="sidebar" class="sidebar" aria-label="Main navigation">
+      <div class="sidebar-brand">
+        <span class="sidebar-brand-name">Admas University</span>
+        <span class="sidebar-brand-sub">Research survey admin</span>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="#overview" class="nav-link" data-route="overview">Overview</a>
+        <a href="#charts" class="nav-link" data-route="charts">Charts</a>
+        <a href="#responses" class="nav-link" data-route="responses">Responses</a>
+      </nav>
+    </aside>
+    <div id="sidebar-backdrop" class="sidebar-backdrop" hidden></div>
+
+    <div class="main">
+      <header class="topbar">
+        <button id="menu-button" type="button" class="icon-button menu-button" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <h1 id="page-title" class="page-title">Overview</h1>
+        <div class="topbar-actions">
+          <span id="user-email" class="user-email"></span>
+          <button id="refresh-button" type="button" class="btn btn-secondary btn-small">Refresh</button>
+          <button id="logout-button" type="button" class="btn btn-secondary btn-small">Log out</button>
+        </div>
+      </header>
+
+      <main id="content" class="content">
+
+        <!-- Loading / error / empty states for data -->
+        <div id="data-loading" class="state-box" role="status" hidden>
+          <span class="spinner spinner-dark" aria-hidden="true"></span>
+          <p>Loading survey responses...</p>
+        </div>
+        <div id="data-error" class="state-box state-error" role="alert" hidden>
+          <p id="data-error-message"></p>
+          <button id="data-retry" type="button" class="btn btn-primary btn-small">Try again</button>
+        </div>
+        <div id="data-warning" class="notice notice-warning" role="status" hidden></div>
+
+        <div id="data-empty" class="state-box" hidden>
+          <h2>No responses yet</h2>
+          <p>When students submit the survey, their answers will appear here.</p>
+        </div>
+
+        <!-- ---------- Overview ---------- -->
+        <section id="route-overview" class="route" aria-labelledby="page-title" hidden>
+          <div id="stat-cards" class="stat-grid"></div>
+          <div id="overview-charts" class="chart-grid"></div>
+        </section>
+
+        <!-- ---------- Charts ---------- -->
+        <section id="route-charts" class="route" aria-labelledby="page-title" hidden>
+          <p class="route-intro">Percentages are shares of the students who answered each question. For multiple-choice questions, students could pick several options, so percentages add up to more than 100%.</p>
+          <div id="analysis-charts" class="chart-grid"></div>
+        </section>
+
+        <!-- ---------- Responses ---------- -->
+        <section id="route-responses" class="route" aria-labelledby="page-title" hidden>
+          <form id="filter-form" class="filters card" aria-label="Filter responses">
+            <div class="filter-grid" id="filter-grid"></div>
+            <div class="filter-actions">
+              <button id="reset-filters" type="button" class="btn btn-secondary btn-small">Reset filters</button>
+              <button id="export-button" type="button" class="btn btn-primary btn-small">Export CSV</button>
+            </div>
+          </form>
+
+          <div class="table-meta">
+            <p id="table-summary" class="table-summary" aria-live="polite"></p>
+            <label class="page-size">Rows per page
+              <select id="page-size">
+                <option value="10">10</option>
+                <option value="25" selected>25</option>
+                <option value="50">50</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="table-wrap" tabindex="0" role="region" aria-label="Survey responses table. Scroll horizontally to see all columns.">
+            <table id="responses-table" class="responses-table">
+              <thead id="table-head"></thead>
+              <tbody id="table-body"></tbody>
+            </table>
+          </div>
+
+          <div id="table-empty" class="state-box" hidden>
+            <h2>No matching responses</h2>
+            <p>No responses match the current filters.</p>
+            <button id="empty-reset" type="button" class="btn btn-secondary btn-small">Reset filters</button>
+          </div>
+
+          <nav class="pagination" aria-label="Pagination">
+            <button id="page-prev" type="button" class="btn btn-secondary btn-small">Previous</button>
+            <span id="page-indicator" class="page-indicator"></span>
+            <button id="page-next" type="button" class="btn btn-secondary btn-small">Next</button>
+          </nav>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Libraries (pinned versions) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
+  <script src="admin-config.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
